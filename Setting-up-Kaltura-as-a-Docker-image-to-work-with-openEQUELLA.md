@@ -89,32 +89,50 @@ To create this account, we need to access the Kaltura Admin Console. This can be
 1. Scroll down the page slightly until you see "The Kaltura Admin Console - Admin Your Platform Backend". Click on the "Admin Your Platform Backend" link. 
 
 2. This will take you to a login screen. We are going to use the Kaltura Admin Email Address and Admin User Login Password from the install.sh to log in. The authenticator code field can be skipped. 
+![Kaltura Admin Console login page](images/KalturaAdminConsoleLogin.png) 
 
 3. Once logged in, we see the publishers list. Currently all that should exist in the Results list is the Template KMC account. This account should *not* be used as a publisher, this is simply the account that will be cloned when creating a new publisher. 
+![Kaltura Template Publisher](images/KalturaTemplatePublisher.png)
 
 4. At the top of the screen, click "Add New Publisher". Fill in the Name, Company, Administrator Email and phone number. For Service Edition Type, select "Kaltura Free". Leave Class of Service and Vertical Classification as N/A. Website URL may be omitted if you wish. A registration email will automatically be sent to the Administrator Email you provide and this is how you set your password, so it's important that that field is valid.  Once the form is filled out, click Create.
+![Kaltura Add New Publisher](images/KalturaAddNewPublisher.png)
 
 5. So now we have two publisher accounts in the list, our template and our new account. Go ahead and open up the email sent to the new account and get your new password. Alternately the Kaltura Backend Admin (the first account we created) can log into this account directly from the Publishers list without a username or password by selecting the Actions drop down and clicking "Manage - New". 
+![Kaltura Manage New](images/KalturaManageNew.png)
 
-Either way you login, you will be presented with the Content list page. There should be some sample content already provided. Feel free to browse these and preview or download them if you want to. If previews are not working, see the Final Steps section.
+6. Either way you login, you will be presented with the Content list page. There should be some sample content already provided. Feel free to browse these and preview or download them if you want to. If previews are not working, see the Final Steps section.
+![Kaltura Content Entries](images/KalturaContentEntries.png)
 
 ## Integrating with openEQUELLA
 
 1. From the Publisher account created above, click the cog icon in the top right of the screen and click "Integration Settings" from the tabs at the top. The information in the Account Info panel is what we need to integrate with openEQUELLA. We need the Partner ID, Sub Partner ID, Administrator Secret and User Secret. 
+![Kaltura Integration Settings](images/KalturaIntegrationSettings.png)
 
 2. Log into your openEQUELLA with Kaltura Plugin installed as an administrator. 
 
 3. Go to Settings -> General -> Kaltura. From the page that opens up, click "Add Kaltura server".
+![Empty openEQUELLA Settings](images/EquellaKalturaSettingsEmpty.png)
 
 4. Fill out the details. The value of name and description don't matter. The endpoint will simply be your Kaltura homepage URL and then the into the four fields below that will go the four pieces of information from Account Info in the Kaltura Publisher account.
 
 5. Once filled out, Click "Test Connection". If all is well you will receive a "Successfully connected to Kaltura" message. Click Save.
 
+![Successful Equella Connection](images/EquellaSuccessfulConnection.png)
 Your Kaltura Server docker image is now integrated with openEQUELLA.
 
 ## Final Steps
 
-One problem that occurred each time I did this install was that the HTML5 player would show up as "Not Found". I believe this is an issue with the Kaltura repo that the Dockerfile pulls down but as of writing this wiki I am unsure exactly why this happens. This meant that opening a video preview from Kaltura or openEQUELLA Kaltura attachments would not work. This is because a configuration file within the installation was overriding the HTML 5 Version to be blank. To fix this, I ran this command to open the terminal from within the Docker image. 
+One problem that occurred each time I installed was that the HTML5 player would show up as "Not Found". 
+
+![Preview Not Found](images/NotFoundError.png)
+
+This also means that opening Kaltura attachments from openEQUELLA using the HTML 5 Player doesn't work.
+
+I believe this is an issue with the Kaltura repo that the Dockerfile pulls down, 
+but as of writing this wiki I am unsure exactly why this happens. 
+This is caused by a configuration file within the installation, local.ini, which was overriding the HTML 5 Version to be blank. 
+
+To fix this, I ran this command to open the terminal from within the Docker image. 
 
 ```bash
 docker exec -it kaltura bash
@@ -132,6 +150,8 @@ We are looking for a line that says:
 html5_version = 
 ```
 
+![Configuration File in vi](images/ViLocalIni.png)
+
 Either remove this line or comment it out by starting it with a semicolon. This is overriding the correct version within app/configurations/base.ini. Once saved, exit out of the Docker image terminal. 
 
 Restart the server by simply restarting the Kaltura docker image. 
@@ -141,6 +161,8 @@ docker restart kaltura
 ```
 
 The HTML5 player should now work, from both openEQUELLA and Kaltura.
+
+![HTML5 Player Working](images/KalturaWorkingPreview.png)
 
 ## Troubleshooting
 
