@@ -4,7 +4,7 @@ This wiki page aims to provide guidance to set up a Kaltura Server within a Dock
 
 ## Installation
 
-1. Pull down [this Docker image.](https://hub.docker.com/r/kaltura/server). This is the official Kaltura Server image. As of writing this wiki, it creates an instance of Centos 6, and from within that creates a MySQL database and an instance of Kaltura.  You can pull it down by running this command from the terminal. 
+1. Pull down [this Docker image.](https://hub.docker.com/r/kaltura/server) This is the official Kaltura Server image. As of writing this wiki, it creates an instance of Centos 6, and from within that creates a MySQL database and an instance of Kaltura.  You can pull it down by running this command from the terminal. 
 
 ```bash
 docker pull kaltura/server
@@ -60,7 +60,7 @@ Kaltura API host and port (without the protocol): Left default, same as CDN host
 Nginx server name:  same as CDN hostname.
 Nginx port to listen on: Default [88]
 RTMP port to listen on: Default [1935]
-Would you like to configure NGinx with SSL? [y/n} As above if you say yes you will need to provide a key and a cert. 
+Would you like to configure Nginx with SSL? [y/n} As above if you say yes you will need to provide a key and a cert. 
 ```
 
 Once all is filled out installation should be complete. An answer file will be generated which may be used to install silently and the installer should point you to where this is.  Save it if you would like to re-install with the same configs. 
@@ -76,7 +76,7 @@ This answers file can be used to silently-install re-install this machine or dep
 
 ## Configuration
 
-Now we need to configure Kaltura with an access control profile, and a publisher user, and give it a test through openEQUELLA. 
+Now we need to configure Kaltura with a publisher user, and give it a test through openEQUELLA. 
 
 ### Setting up the Publisher account
 
@@ -132,7 +132,7 @@ html5_version =
 
 Either remove this line or comment it out by starting it with a semicolon. This is overriding the correct version within app/configurations/base.ini. Once saved, exit out of the Docker image terminal. 
 
-Restart the server by simply restarting the kaltura docker image. 
+Restart the server by simply restarting the Kaltura docker image. 
 
 ```bash
 docker restart kaltura
