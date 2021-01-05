@@ -72,7 +72,9 @@ This answers file can be used to silently-install re-install this machine or dep
 ========================================================================================================================
 ```
 
-5 . Kaltura should be installed successfully. If so, go to your host in a browser (http://localhost if you used localhost as a hostname). 
+5 . Kaltura should be installed successfully. If so, go to your host in a browser (http://localhost if you used localhost as a hostname).  It should look like this.
+
+![Kaltura home page](images/Setting-up-Kaltura-as-a-Docker-image-to-work-with-openEQUELLA.md)
 
 ## Configuration
 
