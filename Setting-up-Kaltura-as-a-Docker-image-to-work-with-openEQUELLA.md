@@ -113,7 +113,7 @@ To create this account, we need to access the Kaltura Admin Console. This can be
 3. Go to Settings -> General -> Kaltura. From the page that opens up, click "Add Kaltura server".
 ![Empty openEQUELLA Settings](images/EquellaKalturaSettingsEmpty.png)
 
-4. Fill out the details. The value of name and description don't matter. The endpoint will simply be your Kaltura homepage URL and then the into the four fields below that will go the four pieces of information from Account Info in the Kaltura Publisher account.
+4. Fill out the details. The value of name and description don't matter. The endpoint will simply be your Kaltura homepage URL, and then into the four fields below that will go the four pieces of information from Account Info in the Kaltura Publisher account.
 
 5. Once filled out, Click "Test Connection". If all is well you will receive a "Successfully connected to Kaltura" message. Click Save.
 
@@ -130,7 +130,7 @@ This also means that opening Kaltura attachments from openEQUELLA using the HTML
 
 I believe this is an issue with the Kaltura repo that the Dockerfile pulls down, 
 but as of writing this wiki I am unsure exactly why this happens. 
-This is caused by a configuration file within the installation, local.ini, which was overriding the HTML 5 Version to be blank. 
+This is caused by a configuration file within the installation, local.ini, which is overriding the HTML 5 Version to be blank. 
 
 To fix this, I ran this command to open the terminal from within the Docker image. 
 
@@ -154,7 +154,7 @@ html5_version =
 
 Either remove this line or comment it out by starting it with a semicolon. This is overriding the correct version within app/configurations/base.ini. Once saved, exit out of the Docker image terminal. 
 
-Restart the server by simply restarting the Kaltura docker image. 
+Restart the server by simply restarting the Kaltura Docker image. 
 
 ```bash
 docker restart kaltura
